@@ -47,7 +47,6 @@ export const SignalExplorer: React.FC<SignalExplorerProps> = ({
     if (!canvas || !container) return;
 
     const isMobile = window.innerWidth <= 700;
-    if (isMobile) return;
 
     let rafId = 0;
     let disposed = false;
@@ -60,7 +59,7 @@ export const SignalExplorer: React.FC<SignalExplorerProps> = ({
       0.1,
       50
     );
-    camera.position.z = boxed ? 5.8 : 5.1;
+    camera.position.z = boxed ? 5.8 : isMobile ? 5.4 : 5.1;
 
     const renderer = new THREE.WebGLRenderer({
       canvas,
@@ -71,9 +70,9 @@ export const SignalExplorer: React.FC<SignalExplorerProps> = ({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(container.clientWidth, container.clientHeight, false);
 
-    // 60 x 40 = 2,400 morphing GPU particles across 3 engineering geometries
-    const cols = 60;
-    const rows = 40;
+    // 60 x 40 = 2,400 morphing GPU particles on desktop; 36 x 24 = 864 on mobile
+    const cols = isMobile ? 36 : 60;
+    const rows = isMobile ? 24 : 40;
     const count = cols * rows;
     const posStruct = new Float32Array(count * 3);
     const posRipple = new Float32Array(count * 3);
@@ -149,7 +148,7 @@ export const SignalExplorer: React.FC<SignalExplorerProps> = ({
           base.xy *= expand;
 
           vec4 mvPosition = modelViewMatrix * vec4(base, 1.0);
-          gl_PointSize = clamp(14.0 / -mvPosition.z, 1.4, 4.2);
+          gl_PointSize = clamp(${isMobile ? '11.0' : '14.0'} / -mvPosition.z, 1.4, 4.2);
           gl_Position = projectionMatrix * mvPosition;
           vGlow = clamp(wave * 0.72 + abs(ripple) * 3.0 + uPulse * 0.4, 0.0, 1.0);
         }

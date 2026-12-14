@@ -217,7 +217,11 @@ export const ParticlePortrait: React.FC<ParticlePortraitProps> = ({
 
       points = new THREE.Points(geometry, material);
       scene.add(points);
-      syncPortraitAlignment();
+      if (backdropImg.complete) {
+        syncPortraitAlignment();
+      } else {
+        backdropImg.addEventListener('load', syncPortraitAlignment, { once: true });
+      }
 
       const clock = new THREE.Clock();
       const animate = () => {
