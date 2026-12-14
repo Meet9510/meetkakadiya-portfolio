@@ -290,7 +290,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
 
           <span className="hero-bottom-mid">SYSTEMS · ML INFRASTRUCTURE · PRODUCTION CODE</span>
-          <Link to="/about" className="hero-bottom-right" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <Link to="/about" className="hero-bottom-right">
             <span>HOW I THINK</span>
             <ArrowUpRight size={12} />
           </Link>

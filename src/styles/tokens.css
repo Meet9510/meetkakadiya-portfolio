@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #030303;
   --surface: #0b0b0b;
   --surface-strip: #080808;
@@ -37,12 +38,18 @@
 }
 
 html {
+  background-color: #030303;
   background: var(--bg);
   color: var(--ink);
+  color-scheme: dark;
   font-family: var(--font-sans);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
@@ -54,11 +61,23 @@ html.lenis body {
 
 body {
   margin: 0;
+  background-color: #030303;
   background: var(--bg);
   color: var(--ink);
+  color-scheme: dark;
   font-family: var(--font-sans);
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   overflow-x: hidden;
   line-height: 1.5;
+}
+
+#root,
+main {
+  background-color: #030303;
+  color: var(--ink);
 }
 
 ::selection {
