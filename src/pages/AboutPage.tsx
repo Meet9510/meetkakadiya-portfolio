@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeft, ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Footer } from '../components/Footer';
+import { SeoHead, SITE_URL, buildPersonSchema } from '../components/SeoHead';
 import { PROFILE } from '../data/portfolioData';
 
 export const AboutPage: React.FC = () => {
@@ -30,6 +31,28 @@ export const AboutPage: React.FC = () => {
 
   return (
     <main className="chapter page-shell">
+      <SeoHead
+        title="About Meet R. Kakadiya — First-Principles Systems & ML Philosophy"
+        description="Engineering philosophy, technical experience (Xylofy AI, Kakadiya Graphic, Uka Tarsadia University), memory budgets, and systems expertise of Meet R. Kakadiya."
+        path="/about"
+        type="profile"
+        image="/images/meet-about-portrait.jpg"
+        keywords={[
+          'Meet Kakadiya about',
+          'Systems & ML Engineer India',
+          'Xylofy AI Intern',
+          'Uka Tarsadia University Computer Engineering',
+        ]}
+        jsonLd={[
+          buildPersonSchema(),
+          {
+            '@type': 'ProfilePage',
+            '@id': `${SITE_URL}/about`,
+            url: `${SITE_URL}/about`,
+            mainEntity: { '@id': `${SITE_URL}/#person` },
+          },
+        ]}
+      />
       <Link to="/" className="editorial-link" style={{ marginBottom: 32 }}>
         <ArrowLeft size={15} />
         <span>Back to home</span>

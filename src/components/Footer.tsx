@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { PROFILE } from '../data/portfolioData';
 
 export const Footer: React.FC = () => {
@@ -16,6 +17,12 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="footer-socials">
+          <Link to="/blogs" className="editorial-link" style={{ paddingBottom: 4 }}>
+            Blogs <ArrowUpRight size={13} />
+          </Link>
+          <Link to="/work" className="editorial-link" style={{ paddingBottom: 4 }}>
+            Work <ArrowUpRight size={13} />
+          </Link>
           <a href={PROFILE.github} target="_blank" rel="noreferrer" className="editorial-link" style={{ paddingBottom: 4 }}>
             GitHub <ArrowUpRight size={13} />
           </a>

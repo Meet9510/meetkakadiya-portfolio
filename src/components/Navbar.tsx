@@ -70,6 +70,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection = '' }) => {
               </button>
             ))}
 
+            <Link
+              to="/blogs"
+              className="nav-link"
+              data-active={location.pathname.startsWith('/blogs') ? 'true' : 'false'}
+            >
+              <SignalText text="Blogs" />
+            </Link>
+
             <button
               type="button"
               className="nav-cta"
@@ -107,6 +115,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection = '' }) => {
           ))}
           <Link to="/work" className="mobile-drawer-link" onClick={() => setMobileOpen(false)}>
             All Case Studies
+          </Link>
+          <Link to="/blogs" className="mobile-drawer-link" onClick={() => setMobileOpen(false)}>
+            Engineering Blogs
           </Link>
           <Link to="/about" className="mobile-drawer-link" onClick={() => setMobileOpen(false)}>
             Engineering Story

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meetkakadiya.vercel.app/sitemap.xml

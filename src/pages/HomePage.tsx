@@ -13,6 +13,8 @@ import { ParticlePortrait } from '../components/ParticlePortrait';
 import { SignalExplorer } from '../components/SignalExplorer';
 import { SignalText } from '../components/SignalText';
 import { Footer } from '../components/Footer';
+import { SeoHead, SITE_URL, buildPersonSchema } from '../components/SeoHead';
+import { BLOG_POSTS } from '../data/blogsData';
 import {
   ARCHIVE_BUILDS,
   EXPERTISE_TRACKS,
@@ -215,7 +217,33 @@ export const HomePage: React.FC<HomePageProps> = ({
   const activeTrack = EXPERTISE_TRACKS[openTrackIdx];
 
   return (
-    <main ref={mainRef}>
+    <main ref={mainRef} id="main-content">
+      <SeoHead
+        title="Meet Kakadiya — Systems Design, Machine Learning & First-Principles Engineering"
+        description="Portfolio of Meet R. Kakadiya — Systems & Machine Learning Engineer shipping production fraud ML (0.9787 AUC), 12.5M-row entity resolution (<2 GB RAM), OR-Tools CP-SAT scheduling, distributed cloud leases, and Aurum Studio 3D v2.0.0 WebGL2 SDK."
+        path="/"
+        type="website"
+        image="/images/aurum-studio-v2-ui.png"
+        keywords={[
+          'Meet Kakadiya',
+          'Meet R. Kakadiya',
+          'Systems & Machine Learning Engineer',
+          'Aurum Studio 3D',
+          'Sentinel AI LightGBM',
+          'TimeGrid OR-Tools CP-SAT',
+          'ZEROTRACE distributed systems',
+        ]}
+        jsonLd={[
+          buildPersonSchema(),
+          {
+            '@type': 'ProfilePage',
+            '@id': `${SITE_URL}/`,
+            url: `${SITE_URL}/`,
+            name: 'Meet R. Kakadiya — Engineering Portfolio & Blog',
+            mainEntity: { '@id': `${SITE_URL}/#person` },
+          },
+        ]}
+      />
       {/* ================================================================
           HERO
          ================================================================ */}
@@ -581,7 +609,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Plus size={16} />
             </summary>
             <div className="work-details-body">
-              Every figure comes directly from project repositories and evaluation pipelines: Sentinel AI’s LightGBM AUC (0.9787), precision (86.7%), recall (83.1%), F1 (84.9%), and ~12 ms latency across 590,540 IEEE-CIS rows; ZEROTRACE’s 28,124 LOC across 125 files, 300 s lease TTL, and 85% idle RAM trim; TimeGrid’s 11 CP-SAT constraints, 92 subjects, and 44 faculty; Aurum Studio’s O(log N) BVH and 8-bounce GLSL shaders across 8,208 lines; and Amazon ML’s 12.53M-row inverted blocking and &lt;2 GB float32 training profile.
+              Every figure comes directly from project repositories and evaluation pipelines: Sentinel AI’s LightGBM AUC (0.9787), precision (86.7%), recall (83.1%), F1 (84.9%), and ~12 ms latency across 590,540 IEEE-CIS rows; ZEROTRACE’s 28,124 LOC across 125 files, 300 s lease TTL, and 85% idle RAM trim; TimeGrid’s 11 CP-SAT constraints, 92 subjects, and 44 faculty; Aurum Studio 3D v2.0.0’s 13,269 LOC, BVH picking, 17 gemstones, 11 alloys, and drop-in aurum-viewer-sdk; and Amazon ML’s 12.53M-row inverted blocking and &lt;2 GB float32 training profile.
             </div>
           </details>
         </div>
@@ -748,9 +776,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="impact-pair-num">
               60<span> FPS</span>
             </div>
-            <h3>Real-time WebGL2 diamond optics</h3>
+            <h3>Real-time WebGL2 3D optics &amp; SDK</h3>
             <p>
-              BVH spatial trees (O(log N)) and baked normal-distance cubemap shaders simulating 8 internal TIR bounces at IOR 2.417.
+              13,269-line jewelry configurator &amp; aurum-viewer-sdk featuring iterative BVH picking, 17 gemstone profiles, and 9-tap shadow filtering.
             </p>
           </div>
 
@@ -795,7 +823,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="story-node">
               <div className="story-node-date">SYSTEMS &amp; GRAPHICS · 2026</div>
               <p>
-                <strong>Scale &amp; Real-Time Internals</strong> — Authored 28K+ lines in ZEROTRACE, reverse-engineered WebGI / WebGL2 diamond GLSL in Aurum Studio, and engineered 12.5M-row Amazon ML blocking.
+                <strong>Scale &amp; Real-Time Internals</strong> — Authored 28K+ lines in ZEROTRACE, evolved Aurum Studio 3D to v2.0.0 (13,269 LOC + embeddable Viewer SDK), and engineered 12.5M-row Amazon ML blocking.
               </p>
             </div>
           </div>
@@ -821,9 +849,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
           <div>
             <div className="reach-num">
-              53K<span>+</span>
+              58K<span>+</span>
             </div>
-            <div className="proof-label">lines of code across ZEROTRACE, TimeGrid &amp; Aurum Studio</div>
+            <div className="proof-label">lines of code across ZEROTRACE, TimeGrid &amp; Aurum Studio v2.0.0</div>
           </div>
           <div>
             <div className="reach-num">
@@ -1012,17 +1040,17 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <div className="deepdive-list">
-            <Link to="/work/aurum-studio" className="deepdive-item">
+            <Link to="/blogs/aurum-studio-v2-webgl2-sdk-architecture" className="deepdive-item">
               <div>
-                <span className="work-row-eye">GRAPHICS &amp; OPTICS / REVERSE ENGINEERING</span>
+                <span className="work-row-eye">3D ENGINE &amp; SDK · NEW ENGINEERING ESSAY</span>
                 <div style={{ fontSize: 18, fontWeight: 450, marginTop: 4 }}>
-                  From O(N) triangles to O(1) baked cubemap diamond refraction
+                  Aurum Studio 3D v2.0.0: BVH picking, 9-tap shadows &amp; embeddable WebGL SDK
                 </div>
               </div>
               <ArrowUpRight size={18} />
             </Link>
 
-            <Link to="/work/amazon-ml-entity-resolution" className="deepdive-item">
+            <Link to="/blogs/out-of-core-entity-resolution-12-million-records" className="deepdive-item">
               <div>
                 <span className="work-row-eye">LARGE-SCALE ML / MEMORY DISCIPLINE</span>
                 <div style={{ fontSize: 18, fontWeight: 450, marginTop: 4 }}>
@@ -1032,15 +1060,50 @@ export const HomePage: React.FC<HomePageProps> = ({
               <ArrowUpRight size={18} />
             </Link>
 
-            <Link to="/work/zerotrace" className="deepdive-item">
+            <Link to="/blogs/why-companies-need-engineers-who-connect-systems" className="deepdive-item">
               <div>
-                <span className="work-row-eye">DISTRIBUTED SYSTEMS / FAULT TOLERANCE</span>
+                <span className="work-row-eye">PHILOSOPHY / WHAT ENGINEERING TEAMS TEST FOR</span>
                 <div style={{ fontSize: 18, fontWeight: 450, marginTop: 4 }}>
-                  Keeping 300+ players online on distributed nodes with 300 s lock leases
+                  Thinking across memory ceilings, model math, SDKs &amp; business ROI
                 </div>
               </div>
               <ArrowUpRight size={18} />
             </Link>
+          </div>
+        </div>
+
+        {/* Dedicated Editorial Blog Index Preview */}
+        <div className="home-blogs-strip" data-reveal="">
+          <div className="home-blogs-head">
+            <div>
+              <span className="thinking-kicker" style={{ margin: 0 }}>
+                06B / ENGINEERING BLOGS &amp; ARCHITECTURE NOTES
+              </span>
+              <h3 className="home-blogs-title">
+                Deep breakdowns written for engineers &amp; hiring teams.
+              </h3>
+            </div>
+            <Link to="/blogs" className="pill-cta">
+              <span>Explore all 5 engineering articles</span>
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
+
+          <div className="home-blogs-cards">
+            {BLOG_POSTS.slice(0, 3).map((post) => (
+              <Link key={post.slug} to={`/blogs/${post.slug}`} className="home-blog-mini">
+                <div className="home-blog-mini-top">
+                  <span>{post.index} / {post.category}</span>
+                  <span>{post.readTime}</span>
+                </div>
+                <h4>{post.title}</h4>
+                <p>{post.subtitle}</p>
+                <span className="editorial-link" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
+                  <span>Read essay</span>
+                  <ArrowUpRight size={14} />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

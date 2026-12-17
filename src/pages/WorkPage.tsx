@@ -2,11 +2,35 @@ import React from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Footer } from '../components/Footer';
-import { ARCHIVE_BUILDS, PROJECTS } from '../data/portfolioData';
+import { SeoHead, SITE_URL, buildPersonSchema } from '../components/SeoHead';
+import { ARCHIVE_BUILDS, PROFILE, PROJECTS } from '../data/portfolioData';
 
 export const WorkPage: React.FC = () => {
   return (
     <main className="chapter page-shell">
+      <SeoHead
+        title="Engineered Work & Case Studies — Meet R. Kakadiya"
+        description="Complete engineering portfolio of Meet R. Kakadiya: Sentinel AI fraud detection (0.9787 AUC), ZEROTRACE distributed host (28,124 LOC), TimeGrid CP-SAT solver, Aurum Studio 3D v2.0.0 WebGL2 SDK (13,269 LOC), and 12.5M-row Amazon ML entity resolution."
+        path="/work"
+        image="/images/aurum-studio-v2-ui.png"
+        keywords={[
+          'Meet Kakadiya projects',
+          'Aurum Studio 3D v2.0.0',
+          'Sentinel AI LightGBM',
+          'TimeGrid OR-Tools CP-SAT',
+          'ZEROTRACE distributed server',
+        ]}
+        jsonLd={[
+          buildPersonSchema(),
+          {
+            '@type': 'CollectionPage',
+            '@id': `${SITE_URL}/work`,
+            url: `${SITE_URL}/work`,
+            name: `Engineered Work — ${PROFILE.fullName}`,
+            about: { '@id': `${SITE_URL}/#person` },
+          },
+        ]}
+      />
       <Link to="/" className="editorial-link" style={{ marginBottom: 32 }}>
         <ArrowLeft size={15} />
         <span>Back to home</span>
