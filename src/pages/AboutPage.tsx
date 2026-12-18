@@ -32,8 +32,8 @@ export const AboutPage: React.FC = () => {
   return (
     <main className="chapter page-shell">
       <SeoHead
-        title="About Meet R. Kakadiya — First-Principles Systems & ML Philosophy"
-        description="Engineering philosophy, technical experience (Xylofy AI, Kakadiya Graphic, Uka Tarsadia University), memory budgets, and systems expertise of Meet R. Kakadiya."
+        title="About Meet R. Kakadiya — Systems & ML Engineer"
+        description="Engineering philosophy, memory budgets, Xylofy AI ML delivery, Kakadiya Graphic design background, and full technical stack of Meet R. Kakadiya."
         path="/about"
         type="profile"
         image="/images/meet-about-portrait.jpg"

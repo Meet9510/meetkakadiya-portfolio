@@ -38,12 +38,12 @@ export const CaseStudyPage: React.FC = () => {
   return (
     <main className="chapter page-shell">
       <SeoHead
-        title={`${project.title} — ${project.tagline} | Meet Kakadiya`}
-        description={project.shortDesc}
+        title={`${project.title} — ${project.category} | Meet Kakadiya`}
+        description={project.shortDesc.slice(0, 158)}
         path={`/work/${project.slug}`}
         type="article"
         image={project.image}
-        keywords={[project.title, project.category, ...project.metrics]}
+        keywords={[project.title, project.category, 'Meet Kakadiya', ...project.metrics]}
         jsonLd={jsonLd}
       />
       <Link to="/work" className="editorial-link" style={{ marginBottom: 32 }}>

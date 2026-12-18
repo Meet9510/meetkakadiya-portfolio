@@ -23,10 +23,10 @@ export const Footer: React.FC = () => {
           <Link to="/work" className="editorial-link" style={{ paddingBottom: 4 }}>
             Work <ArrowUpRight size={13} />
           </Link>
-          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="editorial-link" style={{ paddingBottom: 4 }}>
+          <a href={PROFILE.github} target="_blank" rel="me noreferrer" className="editorial-link" style={{ paddingBottom: 4 }}>
             GitHub <ArrowUpRight size={13} />
           </a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="editorial-link" style={{ paddingBottom: 4 }}>
+          <a href={PROFILE.linkedin} target="_blank" rel="me noreferrer" className="editorial-link" style={{ paddingBottom: 4 }}>
             LinkedIn <ArrowUpRight size={13} />
           </a>
           <a href={`mailto:${PROFILE.email}`} className="editorial-link" style={{ paddingBottom: 4 }}>

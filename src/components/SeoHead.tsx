@@ -39,13 +39,28 @@ export function buildPersonSchema() {
   return {
     '@type': 'Person',
     '@id': `${SITE_URL}/#person`,
-    name: PROFILE.fullName,
-    alternateName: PROFILE.name,
-    url: SITE_URL,
+    name: PROFILE.name,
+    givenName: PROFILE.firstName,
+    familyName: PROFILE.lastName,
+    alternateName: [PROFILE.fullName, 'Meet9510'],
+    url: `${SITE_URL}/`,
     email: PROFILE.email,
+    image: `${SITE_URL}/images/meet-about-portrait.jpg`,
     jobTitle: 'Systems & Machine Learning Engineer',
     description:
-      'Systems & Machine Learning Engineer specializing in production ML pipelines, OR-Tools constraint solvers, distributed backends, and WebGL2 3D SDK architecture.',
+      'Systems & Machine Learning Engineer specializing in production LightGBM pipelines, OR-Tools CP-SAT constraint optimization, distributed coordination, and WebGL2 3D SDK architecture.',
+    knowsAbout: [
+      'Systems Design',
+      'Machine Learning Engineering',
+      'LightGBM & SHAP Explainability',
+      'Out-of-Core Entity Resolution',
+      'Google OR-Tools CP-SAT',
+      'Distributed Systems & Lease Locks',
+      'WebGL2 & Three.js Shaders',
+      '3D Jewelry Configurator SDK',
+      'BVH Raycasting',
+      'FastAPI & TypeScript',
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Surat',
@@ -57,6 +72,17 @@ export function buildPersonSchema() {
       name: PROFILE.university,
     },
     sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.studioUrl],
+  };
+}
+
+export function buildWebsiteSchema() {
+  return {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: `${PROFILE.name} — Systems & Machine Learning Engineering Portfolio`,
+    publisher: { '@id': `${SITE_URL}/#person` },
+    inLanguage: 'en',
   };
 }
 
@@ -79,6 +105,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     document.title = title;
     upsertCanonical(canonicalUrl);
 
+    upsertMeta('name', 'author', PROFILE.fullName);
     upsertMeta('name', 'description', description);
     upsertMeta(
       'name',
@@ -90,6 +117,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     }
 
     upsertMeta('property', 'og:site_name', `${PROFILE.name} — Engineering Portfolio`);
+    upsertMeta('property', 'og:locale', 'en_US');
     upsertMeta('property', 'og:type', type);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);

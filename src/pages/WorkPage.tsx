@@ -10,7 +10,7 @@ export const WorkPage: React.FC = () => {
     <main className="chapter page-shell">
       <SeoHead
         title="Engineered Work & Case Studies — Meet R. Kakadiya"
-        description="Complete engineering portfolio of Meet R. Kakadiya: Sentinel AI fraud detection (0.9787 AUC), ZEROTRACE distributed host (28,124 LOC), TimeGrid CP-SAT solver, Aurum Studio 3D v2.0.0 WebGL2 SDK (13,269 LOC), and 12.5M-row Amazon ML entity resolution."
+        description="Production ML, distributed systems, constraint optimization, and WebGL2 3D engineering work by Meet R. Kakadiya with verified codebases and metrics."
         path="/work"
         image="/images/aurum-studio-v2-ui.png"
         keywords={[
@@ -19,6 +19,7 @@ export const WorkPage: React.FC = () => {
           'Sentinel AI LightGBM',
           'TimeGrid OR-Tools CP-SAT',
           'ZEROTRACE distributed server',
+          'Amazon ML entity resolution',
         ]}
         jsonLd={[
           buildPersonSchema(),

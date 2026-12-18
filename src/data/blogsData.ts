@@ -55,14 +55,15 @@ export const BLOG_POSTS: BlogPost[] = [
     subtitle:
       'How evolving an 8,208-line raytracing demo into a 13,269-line jewelry platform and embeddable WebGL SDK solves cost, mobile fidelity, high-poly BVH picking, and developer integration.',
     seoDescription:
-      'Deep engineering breakdown of Aurum Studio 3D v2.0.0: 13,269 LOC across an embeddable WebGL2 Viewer SDK, iterative AABB BVH raycasting for 600k-tri jewelry CAD, 9-tap shadow filtering, and ROI for jewelry brands and developers.',
+      'Aurum Studio 3D v2.0.0 architecture: 13,269 LOC WebGL2 jewelry configurator & embeddable SDK with BVH picking, 17 gemstone optics, and 9-tap GLSL shadows.',
     keywords: [
       'Aurum Studio 3D',
-      'WebGL2 diamond shader',
+      '3D jewelry configurator WebGL2',
       'aurum-viewer-sdk',
+      'WebGL2 diamond shader',
       'BVH raycasting JavaScript',
-      '3D jewelry configurator architecture',
-      'Meet Kakadiya engineering blog',
+      'Three.js jewelry SDK',
+      'Meet Kakadiya',
     ],
     coverImage: '/images/aurum-studio-v2-ui.png',
     coverAlt:
@@ -221,13 +222,13 @@ export const BLOG_POSTS: BlogPost[] = [
     subtitle:
       'An unfiltered analysis of how critical first-principles thinking connects database schemas, ML training rigor, shader math, and business outcomes.',
     seoDescription:
-      'Systems engineering philosophy by Meet R. Kakadiya: why companies hire engineers who debug below abstractions, budget compute strictly, convert prototypes into SDKs, and quantify business impact.',
+      'First-principles systems engineering philosophy by Meet R. Kakadiya: connecting memory limits, ML math, reusable SDKs, and measurable business ROI.',
     keywords: [
       'Systems engineering philosophy',
       'First principles software engineering',
-      'ML systems engineer portfolio',
+      'Machine Learning Systems Engineer',
       'Meet R. Kakadiya',
-      'Full stack ML architecture',
+      'Software architecture blog',
     ],
     coverImage: '/images/systems-banner.jpg',
     coverAlt: 'Abstract systems topology, gradient landscape, and refraction prism',
@@ -323,13 +324,14 @@ export const BLOG_POSTS: BlogPost[] = [
     subtitle:
       'Engineering an out-of-core multi-key inverted index, Parquet chunk streamer, and degree-capped LightGBM pipeline for 12.5M cross-script business entities.',
     seoDescription:
-      'How Meet R. Kakadiya resolved 12,527,040 noisy business records across English, French, and Indic scripts while cutting 22.7 trillion comparisons by 99.9999% under a <2 GB float32 training ceiling.',
+      'Resolving 12.5M cross-script business entities in <2 GB float32 RAM by cutting 22.7T pairs 99.9999% with multi-key inverted indexing and LightGBM.',
     keywords: [
       'Entity resolution 12.5M rows',
       'Inverted index blocking',
       'Out-of-core LightGBM float32',
       'Amazon ML Challenge',
       'Macro F0.5 optimization',
+      'Meet Kakadiya ML',
     ],
     coverImage: '/images/amazon-ml-resolution.jpg',
     coverAlt: 'Out-of-core inverted index blocking graph for 12.5M business entities',
@@ -392,12 +394,13 @@ export const BLOG_POSTS: BlogPost[] = [
     subtitle:
       'Building Sentinel AI across 590,540 IEEE-CIS transactions to hit 0.9787 ROC-AUC in ~12 ms while translating threshold curves into dollar-shield policy.',
     seoDescription:
-      'Case essay on Sentinel AI fraud detection architecture: 590,540 transactions, 3.5% class imbalance handling, training-only SMOTE, 100 Optuna TPE trials, 0.9787 ROC-AUC, and ~12 ms SHAP decisioning.',
+      'Sentinel AI fraud detection across 590,540 IEEE-CIS rows: training-only SMOTE, 100 Optuna trials, 0.9787 ROC-AUC, ~12 ms latency, and SHAP policy.',
     keywords: [
       'Sentinel AI fraud detection',
       'LightGBM Optuna SMOTE',
-      'SHAP explainability <15ms',
-      'IEEE-CIS fraud engineering',
+      'SHAP explainability',
+      'IEEE-CIS fraud detection ML',
+      'Meet Kakadiya',
     ],
     coverImage: '/images/sentinel-dark-banner.png',
     coverAlt: 'Sentinel AI Fraud Detection Model Architecture',
@@ -451,12 +454,13 @@ export const BLOG_POSTS: BlogPost[] = [
     subtitle:
       'Inside TimeGrid v2.0.0: pairing 17 async FastAPI routers, 11 mathematical scheduling invariants, and PatternLearner weights across 92 subjects and 44 faculty.',
     seoDescription:
-      'Architecture deep dive into TimeGrid v2.0.0: Google OR-Tools CP-SAT 4-worker engine, 11 scheduling constraints, PatternLearner objective calibration, and 6-dimension QualityScorer.',
+      'TimeGrid v2.0.0 architecture: 17 async FastAPI routers, 4-worker OR-Tools CP-SAT solver, 11 constraints, PatternLearner priors, and 6D QualityScorer.',
     keywords: [
       'OR-Tools CP-SAT timetable',
       'TimeGrid FastAPI SQLAlchemy',
       'Constraint optimization Python',
-      'QualityScorer scheduling engine',
+      'University timetable generator',
+      'Meet Kakadiya',
     ],
     coverImage: '/images/timegrid-preview.jpg',
     coverAlt: 'TimeGrid CP-SAT Constraint Optimization Matrix',

@@ -51,8 +51,8 @@ export const BlogsPage: React.FC = () => {
   return (
     <main className="chapter page-shell">
       <SeoHead
-        title="Engineering Blogs — Aurum Studio 3D v2.0.0, ML Systems & First Principles | Meet Kakadiya"
-        description="Technical architecture essays by Meet R. Kakadiya covering Aurum Studio 3D v2.0.0 WebGL2 SDK, BVH picking, out-of-core ML, OR-Tools CP-SAT, and systems philosophy for hiring teams and developers."
+        title="Engineering Blogs — Aurum 3D SDK, ML & Systems | Meet Kakadiya"
+        description="Engineering essays by Meet R. Kakadiya on Aurum Studio 3D v2.0.0 WebGL2 SDK, BVH picking, out-of-core ML, OR-Tools CP-SAT, and systems philosophy."
         path="/blogs"
         type="website"
         image="/images/aurum-studio-v2-ui.png"
@@ -60,6 +60,7 @@ export const BlogsPage: React.FC = () => {
           'Meet Kakadiya blog',
           'Aurum Studio 3D v2.0.0 architecture',
           'WebGL2 diamond shader SDK',
+          '3D jewelry configurator WebGL2',
           'Systems & ML engineering essays',
         ]}
         jsonLd={jsonLd}

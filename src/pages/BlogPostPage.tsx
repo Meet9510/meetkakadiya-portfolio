@@ -38,6 +38,27 @@ export const BlogPostPage: React.FC = () => {
         publisher: { '@id': `${SITE_URL}/#person` },
       },
       {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: post.hiringSignal.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: post.hiringSignal.answer,
+            },
+          },
+          ...post.businessImpact.slice(0, 2).map((b) => ({
+            '@type': 'Question',
+            name: `Business value: ${b.title}`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: b.detail,
+            },
+          })),
+        ],
+      },
+      {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
@@ -68,7 +89,7 @@ export const BlogPostPage: React.FC = () => {
   return (
     <main className="chapter page-shell">
       <SeoHead
-        title={`${post.title} | Meet Kakadiya`}
+        title={`${post.title.length <= 58 ? post.title : `${post.title.slice(0, 58).replace(/\s+\S*$/, '')}`} | Meet Kakadiya`}
         description={post.seoDescription}
         path={`/blogs/${post.slug}`}
         type="article"

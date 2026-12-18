@@ -13,7 +13,7 @@ import { ParticlePortrait } from '../components/ParticlePortrait';
 import { SignalExplorer } from '../components/SignalExplorer';
 import { SignalText } from '../components/SignalText';
 import { Footer } from '../components/Footer';
-import { SeoHead, SITE_URL, buildPersonSchema } from '../components/SeoHead';
+import { SeoHead, SITE_URL, buildPersonSchema, buildWebsiteSchema } from '../components/SeoHead';
 import { BLOG_POSTS } from '../data/blogsData';
 import {
   ARCHIVE_BUILDS,
@@ -219,8 +219,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <main ref={mainRef} id="main-content">
       <SeoHead
-        title="Meet Kakadiya — Systems Design, Machine Learning & First-Principles Engineering"
-        description="Portfolio of Meet R. Kakadiya — Systems & Machine Learning Engineer shipping production fraud ML (0.9787 AUC), 12.5M-row entity resolution (<2 GB RAM), OR-Tools CP-SAT scheduling, distributed cloud leases, and Aurum Studio 3D v2.0.0 WebGL2 SDK."
+        title="Meet Kakadiya — Systems & Machine Learning Engineer"
+        description="Meet R. Kakadiya — Systems & ML Engineer building 0.9787 AUC fraud models, 12.5M-row entity resolution, OR-Tools CP-SAT solvers, and Aurum Studio 3D WebGL2 SDK."
         path="/"
         type="website"
         image="/images/aurum-studio-v2-ui.png"
@@ -228,18 +228,21 @@ export const HomePage: React.FC<HomePageProps> = ({
           'Meet Kakadiya',
           'Meet R. Kakadiya',
           'Systems & Machine Learning Engineer',
+          'Machine Learning Engineer Portfolio',
           'Aurum Studio 3D',
           'Sentinel AI LightGBM',
           'TimeGrid OR-Tools CP-SAT',
           'ZEROTRACE distributed systems',
+          'WebGL2 Three.js 3D SDK',
         ]}
         jsonLd={[
           buildPersonSchema(),
+          buildWebsiteSchema(),
           {
             '@type': 'ProfilePage',
             '@id': `${SITE_URL}/`,
             url: `${SITE_URL}/`,
-            name: 'Meet R. Kakadiya — Engineering Portfolio & Blog',
+            name: 'Meet R. Kakadiya — Systems & Machine Learning Engineering Portfolio',
             mainEntity: { '@id': `${SITE_URL}/#person` },
           },
         ]}
@@ -278,6 +281,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="reveal-line">
                 {PROFILE.firstName} <em>{PROFILE.lastName}</em>
               </span>
+            </span>
+            <span className="sr-only">
+              {' '}
+              — Systems &amp; Machine Learning Engineer (LightGBM, OR-Tools CP-SAT, Distributed Systems &amp; WebGL2 3D SDK)
             </span>
           </h1>
           <p className="hero-subtitle">

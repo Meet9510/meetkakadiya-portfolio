@@ -42,15 +42,45 @@ function escHtml(str = '') {
 const personSchema = {
   '@type': 'Person',
   '@id': `${SITE_URL}/#person`,
-  name: PROFILE.fullName,
-  alternateName: PROFILE.name,
-  url: SITE_URL,
+  name: PROFILE.name,
+  givenName: PROFILE.firstName,
+  familyName: PROFILE.lastName,
+  alternateName: [PROFILE.fullName, 'Meet9510'],
+  url: `${SITE_URL}/`,
   email: PROFILE.email,
+  image: `${SITE_URL}/images/meet-about-portrait.jpg`,
   jobTitle: 'Systems & Machine Learning Engineer',
   description:
-    'Systems & Machine Learning Engineer building production ML pipelines, OR-Tools constraint solvers, distributed backends, and WebGL2 3D SDKs.',
+    'Systems & Machine Learning Engineer specializing in production LightGBM pipelines, OR-Tools CP-SAT constraint optimization, distributed coordination, and WebGL2 3D SDK architecture.',
+  knowsAbout: [
+    'Systems Design',
+    'Machine Learning Engineering',
+    'LightGBM & SHAP Explainability',
+    'Out-of-Core Entity Resolution',
+    'Google OR-Tools CP-SAT',
+    'Distributed Systems & Lease Locks',
+    'WebGL2 & Three.js Shaders',
+    '3D Jewelry Configurator SDK',
+    'BVH Raycasting',
+    'FastAPI & TypeScript',
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Surat',
+    addressRegion: 'Gujarat',
+    addressCountry: 'IN',
+  },
   alumniOf: { '@type': 'CollegeOrUniversity', name: PROFILE.university },
   sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.studioUrl],
+};
+
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: `${PROFILE.name} — Systems & Machine Learning Engineering Portfolio`,
+  publisher: { '@id': `${SITE_URL}/#person` },
+  inLanguage: 'en',
 };
 
 function buildPageHtml({
@@ -74,6 +104,7 @@ function buildPageHtml({
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     ${keywords.length ? `<meta name="keywords" content="${escHtml(keywords.join(', '))}" />` : ''}
     <meta property="og:site_name" content="${escHtml(PROFILE.name)} — Engineering Portfolio" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="${escHtml(type)}" />
     <meta property="og:title" content="${escHtml(title)}" />
     <meta property="og:description" content="${escHtml(description)}" />
@@ -92,6 +123,9 @@ function buildPageHtml({
   let out = templateHtml;
   out = out.replace(/<title>[\s\S]*?<\/title>/i, '');
   out = out.replace(/<meta\s+name="description"[\s\S]*?\/>/i, '');
+  out = out.replace(/<meta\s+name="keywords"[\s\S]*?\/>/i, '');
+  out = out.replace(/<meta\s+name="robots"[\s\S]*?\/>/i, '');
+  out = out.replace(/<meta\s+name="author"[\s\S]*?\/>/i, '');
   out = out.replace('</head>', `${metaBlock}\n  </head>`);
   out = out.replace(
     '<div id="root"></div>',
@@ -103,37 +137,88 @@ function buildPageHtml({
 const routes = [
   {
     routePath: '/',
-    title: 'Meet Kakadiya — Systems Design, Machine Learning & First-Principles Engineering',
+    title: 'Meet Kakadiya — Systems & Machine Learning Engineer',
     description:
-      'Portfolio of Meet R. Kakadiya — Systems & Machine Learning Engineer shipping fraud ML (0.9787 AUC), 12.5M-row entity resolution, OR-Tools scheduling, distributed cloud leases, and Aurum Studio 3D v2.0.0 WebGL2 SDK.',
-    keywords: ['Meet Kakadiya', 'Systems Engineer', 'Machine Learning Engineer', 'Aurum Studio 3D', 'Sentinel AI', 'TimeGrid'],
-    jsonLd: [personSchema, { '@type': 'ProfilePage', url: `${SITE_URL}/`, mainEntity: { '@id': `${SITE_URL}/#person` } }],
-    bodyHtml: `<main><h1>${escHtml(PROFILE.name)} — Systems &amp; Machine Learning Engineer</h1><p>I design systems, train ML models, and engineer how real-world things actually work.</p><nav><a href="/work">Work</a> <a href="/blogs">Engineering Blogs</a> <a href="/about">About</a></nav>${BLOG_POSTS.map((b) => `<article><h2><a href="/blogs/${b.slug}">${escHtml(b.title)}</a></h2><p>${escHtml(b.subtitle)}</p></article>`).join('')}</main>`,
+      'Meet R. Kakadiya — Systems & ML Engineer building 0.9787 AUC fraud models, 12.5M-row entity resolution, OR-Tools CP-SAT solvers, and Aurum Studio 3D WebGL2 SDK.',
+    keywords: [
+      'Meet Kakadiya',
+      'Meet R. Kakadiya',
+      'Systems & Machine Learning Engineer',
+      'Machine Learning Engineer Portfolio',
+      'Aurum Studio 3D',
+      'Sentinel AI LightGBM',
+      'TimeGrid OR-Tools CP-SAT',
+      'ZEROTRACE distributed systems',
+      'WebGL2 Three.js 3D SDK',
+    ],
+    jsonLd: [
+      personSchema,
+      websiteSchema,
+      {
+        '@type': 'ProfilePage',
+        '@id': `${SITE_URL}/`,
+        url: `${SITE_URL}/`,
+        name: 'Meet Kakadiya — Systems & Machine Learning Engineer',
+        mainEntity: { '@id': `${SITE_URL}/#person` },
+      },
+      {
+        '@type': 'ItemList',
+        name: 'Featured Projects & Engineering Articles by Meet Kakadiya',
+        itemListElement: [
+          ...PROJECTS.map((p, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: `${p.title} — ${p.tagline}`,
+            url: `${SITE_URL}/work/${p.slug}`,
+          })),
+          ...BLOG_POSTS.map((b, idx) => ({
+            '@type': 'ListItem',
+            position: PROJECTS.length + idx + 1,
+            name: b.title,
+            url: `${SITE_URL}/blogs/${b.slug}`,
+          })),
+        ],
+      },
+    ],
+    bodyHtml: `<main><h1>${escHtml(PROFILE.name)} — Systems &amp; Machine Learning Engineer</h1><p>Portfolio of ${escHtml(PROFILE.fullName)}. I design systems, train ML models, and engineer how real-world things actually work.</p><nav><a href="/work">Work</a> <a href="/blogs">Engineering Blogs</a> <a href="/about">About</a></nav><section><h2>Featured Projects</h2>${PROJECTS.map((p) => `<article><h3><a href="/work/${p.slug}">${escHtml(p.title)}</a></h3><p>${escHtml(p.shortDesc)}</p></article>`).join('')}</section><section><h2>Engineering Blogs</h2>${BLOG_POSTS.map((b) => `<article><h3><a href="/blogs/${b.slug}">${escHtml(b.title)}</a></h3><p>${escHtml(b.subtitle)}</p></article>`).join('')}</section></main>`,
   },
   {
     routePath: '/work',
     title: 'Engineered Work & Case Studies — Meet R. Kakadiya',
     description:
-      'Case studies across Sentinel AI, ZEROTRACE, TimeGrid OR-Tools CP-SAT, Aurum Studio 3D v2.0.0 WebGL2 SDK (13,269 LOC), and 12.5M-row Amazon ML entity resolution.',
-    keywords: ['Meet Kakadiya Work', 'Case Studies', 'Aurum Studio 3D', 'Sentinel AI', 'TimeGrid'],
+      'Production ML, distributed systems, constraint optimization, and WebGL2 3D engineering work by Meet R. Kakadiya with verified codebases and metrics.',
+    keywords: [
+      'Meet Kakadiya projects',
+      'Aurum Studio 3D v2.0.0',
+      'Sentinel AI LightGBM',
+      'TimeGrid OR-Tools CP-SAT',
+      'ZEROTRACE distributed server',
+      'Amazon ML entity resolution',
+    ],
     jsonLd: [personSchema, { '@type': 'CollectionPage', url: `${SITE_URL}/work`, name: 'Engineered Work' }],
     bodyHtml: `<main><h1>Engineered Work &amp; Case Studies</h1>${PROJECTS.map((p) => `<article><h2><a href="/work/${p.slug}">${escHtml(p.title)}</a></h2><p>${escHtml(p.shortDesc)}</p></article>`).join('')}</main>`,
   },
   {
     routePath: '/about',
-    title: 'About Meet R. Kakadiya — First-Principles Systems & ML Philosophy',
+    title: 'About Meet R. Kakadiya — Systems & ML Engineer',
     description:
-      'Engineering background, technical philosophy, memory discipline, and delivered systems by Meet R. Kakadiya.',
+      'Engineering philosophy, memory budgets, Xylofy AI ML delivery, Kakadiya Graphic design background, and full technical stack of Meet R. Kakadiya.',
     keywords: ['Meet R. Kakadiya', 'Systems Engineering Mindset', 'Xylofy AI', 'Kakadiya Graphic'],
     jsonLd: [personSchema, { '@type': 'ProfilePage', url: `${SITE_URL}/about`, mainEntity: { '@id': `${SITE_URL}/#person` } }],
     bodyHtml: `<main><h1>About Meet R. Kakadiya</h1><p>Systems &amp; Machine Learning Engineer connecting hardware limits, ML training, and interface clarity.</p></main>`,
   },
   {
     routePath: '/blogs',
-    title: 'Engineering Blogs — Aurum Studio 3D v2.0.0, ML Systems & First Principles | Meet Kakadiya',
+    title: 'Engineering Blogs — Aurum 3D SDK, ML & Systems | Meet Kakadiya',
     description:
-      'Technical essays dissecting Aurum Studio 3D v2.0.0 WebGL2 SDK (13,269 LOC), BVH picking, out-of-core ML systems, CP-SAT scheduling, and first-principles engineering philosophy.',
-    keywords: ['Meet Kakadiya Blog', 'Aurum Studio 3D v2.0.0', 'WebGL2 Viewer SDK', 'Systems Engineering Philosophy'],
+      'Engineering essays by Meet R. Kakadiya on Aurum Studio 3D v2.0.0 WebGL2 SDK, BVH picking, out-of-core ML, OR-Tools CP-SAT, and systems philosophy.',
+    keywords: [
+      'Meet Kakadiya blog',
+      'Aurum Studio 3D v2.0.0 architecture',
+      'WebGL2 diamond shader SDK',
+      '3D jewelry configurator WebGL2',
+      'Systems & ML engineering essays',
+    ],
     jsonLd: [
       personSchema,
       {
@@ -153,11 +238,11 @@ const routes = [
   },
   ...PROJECTS.map((p) => ({
     routePath: `/work/${p.slug}`,
-    title: `${p.title} — ${p.tagline} | Meet Kakadiya`,
-    description: p.shortDesc,
+    title: `${p.title} — ${p.category} | Meet Kakadiya`,
+    description: p.shortDesc.slice(0, 158),
     type: 'article',
     image: p.image,
-    keywords: [p.title, p.category, ...p.metrics],
+    keywords: [p.title, p.category, 'Meet Kakadiya', ...p.metrics],
     jsonLd: [
       personSchema,
       {
@@ -172,7 +257,7 @@ const routes = [
   })),
   ...BLOG_POSTS.map((b) => ({
     routePath: `/blogs/${b.slug}`,
-    title: `${b.title} | Meet Kakadiya`,
+    title: `${b.title.length <= 58 ? b.title : b.title.slice(0, 58).replace(/\s+\S*$/, '')} | Meet Kakadiya`,
     description: b.seoDescription,
     type: 'article',
     image: b.coverImage,
@@ -190,6 +275,21 @@ const routes = [
         author: { '@id': `${SITE_URL}/#person` },
         publisher: { '@id': `${SITE_URL}/#person` },
       },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: b.hiringSignal.question,
+            acceptedAnswer: { '@type': 'Answer', text: b.hiringSignal.answer },
+          },
+          ...b.businessImpact.slice(0, 2).map((x) => ({
+            '@type': 'Question',
+            name: `Business value: ${x.title}`,
+            acceptedAnswer: { '@type': 'Answer', text: x.detail },
+          })),
+        ],
+      },
     ],
     bodyHtml: `<main><article><h1>${escHtml(b.title)}</h1><p>${escHtml(b.subtitle)}</p>${b.sections.map((s) => `<section><h2>${escHtml(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${escHtml(p)}</p>`).join('')}</section>`).join('')}<section><h2>Business &amp; Developer Value</h2>${b.businessImpact.map((x) => `<p><strong>${escHtml(x.title)}:</strong> ${escHtml(x.detail)}</p>`).join('')}${b.developerImpact.map((x) => `<p><strong>${escHtml(x.title)}:</strong> ${escHtml(x.detail)}</p>`).join('')}</section><section><h2>Engineering Team Signal</h2><p>${escHtml(b.hiringSignal.answer)}</p></section></article></main>`,
   })),
@@ -205,6 +305,7 @@ for (const page of routes) {
   fs.writeFileSync(outPath, html, 'utf8');
 }
 
+const todayIso = new Date().toISOString().slice(0, 10);
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
@@ -218,7 +319,7 @@ ${routes
           : '0.85';
     return `  <url>
     <loc>${escHtml(loc)}</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>${todayIso}</lastmod>
     <changefreq>${r.routePath === '/' || r.routePath === '/blogs' ? 'weekly' : 'monthly'}</changefreq>
     <priority>${prio}</priority>
   </url>`;
