@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Navbar } from './components/Navbar';
 import { MotionToggle } from './components/MotionToggle';
 import { HomePage } from './pages/HomePage';
@@ -92,6 +93,7 @@ const AppShell: React.FC = () => {
         motionEnabled={motionEnabled}
         onToggle={() => setMotionEnabled((prev) => !prev)}
       />
+      <SpeedInsights />
     </>
   );
 };
